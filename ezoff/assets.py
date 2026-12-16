@@ -11,6 +11,7 @@ TODO: Reservations return
 import logging
 import os
 from datetime import date, datetime
+import json
 
 from ezoff._helpers import (
     _get_ezo_headers,
@@ -161,19 +162,7 @@ def assets_return(filter: dict | None = None) -> list[Asset]:
     :return: List of assets
     :rtype: list[Asset]
     """
-    query_params = {}
-    if filter:
-        invalid = filter.keys() - Asset.model_fields.keys()
-        if invalid:
-            raise ValueError(
-                f"'{next(iter(invalid))}' is not a valid field for an asset."
-            )
-        query_params = {f"filters[{k}]": v for k, v in filter.items()}
-
     url = f"https://{os.environ['EZO_SUBDOMAIN']}.ezofficeinventory.com/api/v2/assets"
-    if query_params:
-        url += "?" + "&".join([f"{k}={v}" for k, v in query_params.items()])
-
     headers = _get_ezo_headers(
         {
             "Cache-Control": "no-cache",
@@ -183,11 +172,15 @@ def assets_return(filter: dict | None = None) -> list[Asset]:
             "Content-Type": "application/json",
         }
     )
+    if filter is not None:
+        filter = json.dumps({"filters": filter})
+        
     all_assets = _get_paginated(
         url=url,
         headers=headers,
         results_key="assets",
         context="assets_return",
+        body=filter,
     )
 
     return [Asset(**x) for x in all_assets]
