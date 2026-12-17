@@ -18,6 +18,7 @@ class AssetClass(Enum):
     TEST = "Test"
     VENDOR = "Vendor"
     WATER = "Water"
+    ERROR = "Error"
 
 
 class CustomFieldID(Enum):
