@@ -27,6 +27,7 @@ from ezoff.data_model import (
     ResponseMessages,
     TokenInput,
 )
+from pydantic import ValidationError
 
 logger = logging.getLogger(__name__)
 
@@ -183,7 +184,16 @@ def assets_return(filter: dict | None = None) -> list[Asset]:
         body=filter,
     )
 
-    return [Asset(**x) for x in all_assets]
+    result = []
+    for asset in all_assets:
+        try:
+            result.append(Asset(**asset))
+        except ValidationError as e:
+            print(f"Error occurred while processing asset: {e}")
+            print(asset)
+            raise e
+
+    return result
 
 
 def assets_search(search_term: str) -> list[Asset]:
