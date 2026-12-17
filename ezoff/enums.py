@@ -43,6 +43,7 @@ class CustomFieldID(Enum):
     BC_VENDOR_REMIT_ADDR_CODE = 1230
     BC_DEPT_ID = 1231
     PEPSICO_PARENT_OUTLET_ID = 1308
+    RENT_AMOUNT = 74600
 
 
 class EzoErrorMessage(str, Enum):
