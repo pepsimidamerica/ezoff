@@ -81,6 +81,7 @@ class Asset(BaseModel):
     manufactured_date: str | None = Field(default=None)
     mfr_part_number: str | None = Field(default=None)
     asset_class: AssetClass | None = Field(default=None)
+    rent_amount: str | None = Field(default=None)
 
     def model_post_init(self, __context: Any) -> None:
         """
