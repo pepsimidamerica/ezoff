@@ -151,6 +151,12 @@ class Asset(BaseModel):
                             f"Invalid asset class in asset {self.id}: {value[0]}"
                         ) from e
 
+            # Process Rent Amount
+            if CustomFieldID.RENT_AMOUNT.value in field_values:
+                value = field_values[CustomFieldID.RENT_AMOUNT.value]
+                if value and isinstance(value, str):
+                    self.rent_amount = value
+
 
 class Inventory(BaseModel):
     """
