@@ -81,7 +81,6 @@ class Asset(BaseModel):
     manufactured_date: str | None = Field(default=None)
     mfr_part_number: str | None = Field(default=None)
     asset_class: AssetClass | None = Field(default=None)
-    rent_amount: str | None = Field(default=None)
 
     def model_post_init(self, __context: Any) -> None:
         """
@@ -150,12 +149,6 @@ class Asset(BaseModel):
                         raise ValueError(
                             f"Invalid asset class in asset {self.id}: {value[0]}"
                         ) from e
-
-            # Process Rent Amount
-            if CustomFieldID.RENT_AMOUNT.value in field_values:
-                value = field_values[CustomFieldID.RENT_AMOUNT.value]
-                if value and isinstance(value, str):
-                    self.rent_amount = value
 
 
 class Inventory(BaseModel):
