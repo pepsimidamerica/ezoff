@@ -81,6 +81,7 @@ class Asset(BaseModel):
     manufactured_date: str | None = Field(default=None)
     mfr_part_number: str | None = Field(default=None)
     asset_class: AssetClass | None = Field(default=None)
+    rent_type: str | None = Field(default=None)
 
     def model_post_init(self, __context: Any) -> None:
         """
@@ -148,6 +149,17 @@ class Asset(BaseModel):
                     except ValueError as e:
                         raise ValueError(
                             f"Invalid asset class in asset {self.id}: {value[0]}"
+                        ) from e
+                    
+            # Process Rent Type
+            if CustomFieldID.RENT_TYPE.value in field_values:
+                value = field_values[CustomFieldID.RENT_TYPE.value]
+                if value is not None and isinstance(value, list) and len(value) > 0:
+                    try:
+                        self.rent_type = value[0]
+                    except ValueError as e:
+                        raise ValueError(
+                            f"Invalid rent type in asset {self.id}: {value[0]}"
                         ) from e
 
 
